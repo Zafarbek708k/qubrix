@@ -6,7 +6,12 @@ import 'package:image/image.dart' as img;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qubrix/core/theme/brand.dart';
 
-Future<void> render(String path, int side, {bool full = false}) async {
+Future<void> render(
+  String path,
+  int side, {
+  bool full = false,
+  bool rgb = false,
+}) async {
   final recorder = PictureRecorder();
   BrandPainter(
     fullBleed: full,
@@ -16,7 +21,7 @@ Future<void> render(String path, int side, {bool full = false}) async {
   final bytes = await image.toByteData(format: ImageByteFormat.png);
   final png = bytes!.buffer.asUint8List();
   await File(path).writeAsBytes(
-    full ? img.encodePng(img.decodePng(png)!.convert(numChannels: 3)) : png,
+    rgb ? img.encodePng(img.decodePng(png)!.convert(numChannels: 3)) : png,
   );
   image.dispose();
   picture.dispose();
@@ -24,6 +29,9 @@ Future<void> render(String path, int side, {bool full = false}) async {
 
 void main() {
   test('Generate launcher and splash icons', () async {
+    await Directory('assets').create(recursive: true);
+    await render('assets/app-icon-500.png', 500);
+    await render('assets/play-store-icon-512.png', 512, full: true);
     const ios = 'ios/Runner/Assets.xcassets';
     const icons = '$ios/AppIcon.appiconset';
     final contents = jsonDecode(
@@ -36,6 +44,7 @@ void main() {
         '$icons/${item["filename"]}',
         (size * scale).round(),
         full: true,
+        rgb: true,
       );
     }
     for (int i = 1; i <= 3; i++) {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="500" height="500" role="img" aria-label="Qubrix">
+  <defs>
+    <linearGradient id="violet" x2="100%" y2="100%">
+      <stop stop-color="#9976ff"/>
+      <stop offset=".5" stop-color="#6641f2"/>
+      <stop offset="1" stop-color="#4220ba"/>
+    </linearGradient>
+    <path id="eye" fill-rule="evenodd" d="M9 0H19A9 9 0 0 1 28 9V19A9 9 0 0 1 19 28H9A9 9 0 0 1 0 19V9A9 9 0 0 1 9 0ZM11.5 8.5H16.5A3 3 0 0 1 19.5 11.5V16.5A3 3 0 0 1 16.5 19.5H11.5A3 3 0 0 1 8.5 16.5V11.5A3 3 0 0 1 11.5 8.5Z"/>
+  </defs>
+  <rect width="100" height="100" rx="27" fill="url(#violet)"/>
+  <g fill="white">
+    <use href="#eye" x="18" y="18"/>
+    <use href="#eye" x="54" y="18"/>
+    <use href="#eye" x="18" y="54"/>
+    <rect x="54" y="54" width="11" height="11" rx="4"/>
+  </g>
+  <path d="M77 59V77H59" fill="none" stroke="white" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

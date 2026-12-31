@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/navigation/app_sheet.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../scanner/domain/scan_result.dart';
@@ -25,6 +26,19 @@ class _LibraryPageState extends State<LibraryPage> {
     super.initState();
     final library = context.read<LibraryCubit>();
     if (library.state.codes == null) library.refresh();
+  }
+
+  Future<void> _openPrivacy() async {
+    final uri = Uri.https(
+      'zafarbek708k.github.io',
+      '/qubrix/privacy-policy.html',
+    );
+    try {
+      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
+    } catch (_) {
+      // Keep the URL available even on devices without a browser.
+    }
+    if (mounted) notice(context, 'Brauzerda oching — $uri');
   }
 
   Future<void> _open(SavedCode code) async {
@@ -100,16 +114,27 @@ class _LibraryPageState extends State<LibraryPage> {
             return CustomScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               slivers: [
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(20, 16, 20, 18),
-                    child: Text(
-                      'Saqlangan',
-                      style: TextStyle(
-                        fontSize: 31,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1,
-                      ),
+                    padding: const EdgeInsets.fromLTRB(20, 16, 12, 18),
+                    child: Row(
+                      children: [
+                        const Expanded(
+                          child: Text(
+                            'Saqlangan',
+                            style: TextStyle(
+                              fontSize: 31,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -1,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Maxfiylik siyosati',
+                          onPressed: _openPrivacy,
+                          icon: const Icon(CupertinoIcons.lock_shield),
+                        ),
+                      ],
                     ),
                   ),
                 ),

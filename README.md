@@ -61,3 +61,29 @@ flutter build ios --release --no-codesign
 Android uchun `android/key.properties` fayli bo‘lmasa, lokal sinov APK’si debug kaliti bilan imzolanadi. Play Store uchun shaxsiy upload kalitingizga tegishli `storeFile`, `storePassword`, `keyAlias` va `keyPassword` qiymatlarini shu faylga yozib, `flutter build appbundle --release` ishlating. `storeFile` mutlaq yoki `android/app` papkasiga nisbiy yo‘l bo‘lishi mumkin. Kalit fayllari Git’dan chiqarilgan.
 
 iOS uchun imzosiz build qurilmaga o‘rnatilmaydi. App Store yoki TestFlight uchun `ios/Runner.xcworkspace` loyihasida Apple Developer jamoasi, sertifikat va provisioning profilini tekshirib, imzolangan arxiv yarating.
+
+## Rasmiy sayt va maxfiylik
+
+- [Qubrix sayti](https://zafarbek708k.github.io/qubrix/) va [maxfiylik siyosati](https://zafarbek708k.github.io/qubrix/privacy-policy.html)
+- [English](https://zafarbek708k.github.io/qubrix/en/) · [Privacy Policy](https://zafarbek708k.github.io/qubrix/en/privacy-policy.html)
+- [Русский](https://zafarbek708k.github.io/qubrix/ru/) · [Политика конфиденциальности](https://zafarbek708k.github.io/qubrix/ru/privacy-policy.html)
+
+GitHub Pages `main` tarmog‘idagi `/docs` papkasini nashr qiladi. Uch tildagi matnlar `tool/site/content.py`, maxfiylik sahifalari `tool/site/policy.py` faylida. HTML va sayt xaritasini yangilash uchun `python3 -B tool/site/build.py` buyrug‘ini bajaring va yaratilgan sahifalarni ham commit qiling. CSS va sayt funksiyalari `docs/assets/site.css`, `docs/assets/site.js` fayllarida.
+
+Veb-muharrir va ilova bir xil QR matritsa kodidan foydalanadi. `Encoder` o‘zgarsa, brauzer uchun JavaScript faylini yangilang.
+
+```sh
+mkdir -p build
+dart compile js -O2 --no-source-maps tool/site/encoder.dart -o build/site-encoder.js
+cp build/site-encoder.js docs/assets/encoder.js
+```
+
+Saytdagi shrift Manrope, litsenziya `docs/assets/manrope-OFL.txt` faylida. QR va Dart litsenziyalari `docs/assets/licenses.txt` faylida. Saytga yangi xizmatlar, ilovaga yangi SDK yoki ma’lumotlarni qayta ishlash funksiyalari qo‘shilsa, barcha til versiyalaridagi maxfiylik siyosatini ham tekshiring.
+
+## Logo fayllari
+
+- [SVG](assets/app-icon.svg) — vektorli belgi.
+- [500 × 500 PNG](assets/app-icon-500.png) — yumaloq burchakli belgi.
+- [512 × 512 PNG](assets/play-store-icon-512.png) — Google Play uchun to‘liq kvadrat belgi.
+
+PNG fayllar `flutter test tool/brand_test.dart` orqali yaratiladi. SVG shakllari `BrandPainter` chizmasiga moslab saqlangan. Ularni yangilagandan so‘ng saytni qayta yarating.
